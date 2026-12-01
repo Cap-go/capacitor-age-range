@@ -10,6 +10,7 @@
     "android/src/main/",
     "android/build.gradle",
     "android/consumer-rules.pro",
+    "android/proguard-rules.pro",
     "dist/",
     "ios/Sources",
     "ios/Tests",

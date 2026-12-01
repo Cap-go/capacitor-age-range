@@ -7,8 +7,10 @@ androidWebViewHierarchy: devtools
     text: 'Wait'
     optional: true
     label: 'Dismiss transient emulator dialogs'
-- assertVisible:
-    id: 'maestro-ready'
+- extendedWaitUntil:
+    visible:
+      id: 'maestro-ready'
+    timeout: 60000
 - extendedWaitUntil:
     visible:
       id: 'maestro-run-default-never'
