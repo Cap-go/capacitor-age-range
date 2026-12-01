@@ -117,17 +117,6 @@ export interface AgeRangeResult {
   declarationSource?: DeclarationSource;
 
   /**
-   * Android-only. Legacy mapping from Play Age Signals 0.0.2 `userStatus()`.
-   *
-   * Play Age Signals 0.0.4+ removed this field. The plugin derives approximate values from
-   * `ageRangeSource` and `significantChangeStatus` for backward compatibility. Prefer those fields.
-   *
-   * @deprecated since 8.3.0. Use `ageRangeSource` and `significantChangeStatus` instead.
-   * @since 8.0.0
-   */
-  androidUserStatus?: AndroidUserStatus;
-
-  /**
    * Android-only. How Google classified the shared age range (Play Age Signals 0.0.4+).
    *
    * @since 8.3.0
@@ -147,14 +136,6 @@ export interface AgeRangeResult {
    * @since 8.3.0
    */
   significantChangeApprovalDate?: string;
-
-  /**
-   * Android-only. Alias for `significantChangeApprovalDate` (Play 0.0.2 field name).
-   *
-   * @deprecated since 8.3.0. Use `significantChangeApprovalDate`.
-   * @since 8.0.0
-   */
-  mostRecentApprovalDate?: string;
 
   /**
    * Android-only. Result of `requestAgeSignalsAccess()` when `androidAgeSignalsAccess` is not `never`.
@@ -208,20 +189,6 @@ export type DeclarationSource =
   | 'VERIFIED'
   /** Source is unknown or not provided by the platform. */
   | 'UNKNOWN';
-
-/**
- * Android-specific Google Play user status values.
- *
- * @deprecated since 8.3.0. Mapped from `ageRangeSource` / `significantChangeStatus` on Play Age Signals 0.0.4+.
- * @since 8.0.0
- */
-export type AndroidUserStatus =
-  | 'VERIFIED'
-  | 'SUPERVISED'
-  | 'SUPERVISED_APPROVAL_PENDING'
-  | 'SUPERVISED_APPROVAL_DENIED'
-  | 'UNKNOWN'
-  | 'EMPTY';
 
 /**
  * Android-only. Controls the Play Age Signals access request flow.

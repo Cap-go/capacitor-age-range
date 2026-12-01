@@ -4,7 +4,6 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 
-import app.capgo.agerange.enums.UserStatus;
 import com.google.android.play.agesignals.AgeSignalsResult;
 import com.google.android.play.agesignals.model.AgeRangeSource;
 import com.google.android.play.agesignals.model.AgeSignalsStatus;
@@ -33,26 +32,7 @@ public class RequestAgeRangeResultTest {
     }
 
     @Test
-    public void mapLegacyAndroidUserStatus_supervisedTierMapsToSupervisedFamily() {
-        assertEquals(UserStatus.SUPERVISED, RequestAgeRangeResult.mapLegacyAndroidUserStatus(AgeRangeSource.TIER_B, null, 13, 15));
-        assertEquals(
-            UserStatus.SUPERVISED_APPROVAL_PENDING,
-            RequestAgeRangeResult.mapLegacyAndroidUserStatus(AgeRangeSource.TIER_B, SignificantChangeStatus.PENDING, 13, 15)
-        );
-        assertEquals(
-            UserStatus.SUPERVISED_APPROVAL_DENIED,
-            RequestAgeRangeResult.mapLegacyAndroidUserStatus(AgeRangeSource.TIER_B, SignificantChangeStatus.DECLINED, 13, 15)
-        );
-    }
-
-    @Test
-    public void mapLegacyAndroidUserStatus_verifiedTiers() {
-        assertEquals(UserStatus.VERIFIED, RequestAgeRangeResult.mapLegacyAndroidUserStatus(AgeRangeSource.TIER_D, null, 18, null));
-        assertEquals(UserStatus.VERIFIED, RequestAgeRangeResult.mapLegacyAndroidUserStatus(AgeRangeSource.TIER_C, null, 18, null));
-    }
-
-    @Test
-    public void tierASelfDeclaredAdult_legacyStatusIsUnknown() {
+    public void tierASelfDeclaredAdult_mapsToSelfDeclared() {
         AgeSignalsResult signals = AgeSignalsResult.builder()
             .setAgeRangeSource(AgeRangeSource.TIER_A)
             .setAgeLower(18)
@@ -63,7 +43,6 @@ public class RequestAgeRangeResultTest {
 
         assertEquals("SHARING", result.statusForTests());
         assertEquals("SELF_DECLARED", result.declarationSourceForTests());
-        assertEquals(UserStatus.UNKNOWN, result.androidUserStatusForTests());
     }
 
     @Test
@@ -92,7 +71,6 @@ public class RequestAgeRangeResultTest {
         assertEquals("SHARING", result.statusForTests());
         assertEquals("VERIFIED", result.declarationSourceForTests());
         assertEquals("TIER_D", result.ageRangeSourceForTests());
-        assertEquals(UserStatus.VERIFIED, result.androidUserStatusForTests());
         assertEquals(Integer.valueOf(18), result.ageLowerForTests());
         assertNull(result.ageUpperForTests());
     }
@@ -113,7 +91,6 @@ public class RequestAgeRangeResultTest {
 
         assertEquals("SHARING", result.statusForTests());
         assertEquals("GUARDIAN_DECLARED", result.declarationSourceForTests());
-        assertEquals(UserStatus.SUPERVISED, result.androidUserStatusForTests());
         assertEquals("APPROVED", result.significantChangeStatusForTests());
         assertNotNull(result.significantChangeApprovalDateForTests());
         assertEquals("install-abc", result.installIdForTests());
@@ -126,7 +103,6 @@ public class RequestAgeRangeResultTest {
         RequestAgeRangeResult result = new RequestAgeRangeResult(signals);
 
         assertEquals("DECLINED_SHARING", result.statusForTests());
-        assertEquals(UserStatus.UNKNOWN, result.androidUserStatusForTests());
     }
 
     @Test

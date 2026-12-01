@@ -105,14 +105,9 @@ const renderResultCard = (result: AgeRangeResult) => {
       `<p><span class="result-label">Significant change</span><strong>${result.significantChangeStatus}</strong></p>`,
     );
   }
-  if (result.androidUserStatus) {
+  if (result.significantChangeApprovalDate) {
     rows.push(
-      `<p><span class="result-label">Android user status</span><strong>${result.androidUserStatus}</strong></p>`,
-    );
-  }
-  if (result.significantChangeApprovalDate ?? result.mostRecentApprovalDate) {
-    rows.push(
-      `<p><span class="result-label">Last approval</span><strong>${result.significantChangeApprovalDate ?? result.mostRecentApprovalDate}</strong></p>`,
+      `<p><span class="result-label">Last approval</span><strong>${result.significantChangeApprovalDate}</strong></p>`,
     );
   }
   if (result.androidAgeSignalsAccessStatus) {

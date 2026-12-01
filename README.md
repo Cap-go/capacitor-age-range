@@ -55,13 +55,29 @@ The most complete doc is available here: https://capgo.app/docs/plugins/age-rang
 
 | Plugin version | Capacitor compatibility | Maintained |
 | -------------- | ----------------------- | ---------- |
-| v9.\*.\*       | v9.\*.\* (beta)         | Prerelease |
-| v8.\*.\*       | v8.\*.\*                | ✅          |
+| v9.\*.\* | v9.\*.\* | ✅ |
+| v8.\*.\* | v8.\*.\* | On demand |
 | v7.\*.\*       | v7.\*.\*                | On demand   |
 | v6.\*.\*       | v6.\*.\*                | ❌          |
 | v5.\*.\*       | v5.\*.\*                | ❌          |
 
-> **Note:** The major version of this plugin follows the major version of Capacitor. Use the version that matches your Capacitor installation (e.g., plugin v8 for Capacitor 8). Only the latest major version is actively maintained.
+> **Note:** The major version of this plugin follows the major version of Capacitor. Use the version that matches your Capacitor installation (e.g., plugin v9 for Capacitor 9). Only the latest major version is actively maintained.
+
+## Migrating from v8 to v9
+
+v9 of `@capgo/capacitor-age-range` targets Capacitor 9. Update Capacitor and this plugin together, then sync the native projects:
+
+```bash
+npm install @capacitor/core@^9.0.0 @capacitor/cli@^9.0.0 @capacitor/ios@^9.0.0 @capacitor/android@^9.0.0 @capgo/capacitor-age-range@^9.0.0
+npx cap sync
+```
+
+Capacitor 9 needs Node.js 24+, iOS 16+ (Xcode 27) and Android minSdk 26 / compileSdk 37. Follow the official [Capacitor 9 update guide](https://capacitorjs.com/docs/updating/9-0) for the app side changes.
+
+APIs that were deprecated in v8 are removed in v9:
+
+- `androidUserStatus` result field and the `AndroidUserStatus` type: use `ageRangeSource` and `significantChangeStatus`.
+- `mostRecentApprovalDate` result field: use `significantChangeApprovalDate`.
 
 ## Install
 
@@ -238,19 +254,17 @@ Get the native Capacitor plugin version.
 
 Result of the age range request.
 
-| Prop                                | Type                                                                                      | Description                                                                                                                                                                                                                                                     | Since |
-| ----------------------------------- | ----------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
-| **`status`**                        | <code><a href="#agerangestatus">AgeRangeStatus</a></code>                                 | The outcome status of the age range request.                                                                                                                                                                                                                    | 8.0.0 |
-| **`ageLower`**                      | <code>number</code>                                                                       | Inclusive lower bound of the user's age range. Present when age data is available.                                                                                                                                                                              | 8.0.0 |
-| **`ageUpper`**                      | <code>number</code>                                                                       | Inclusive upper bound of the user's age range. May be absent if the user is in the highest age bracket (e.g. 18+).                                                                                                                                              | 8.0.0 |
-| **`declarationSource`**             | <code><a href="#declarationsource">DeclarationSource</a></code>                           | How the age was declared/determined. On iOS: 'SELF_DECLARED' or 'GUARDIAN_DECLARED'. On Android: derived from `ageRangeSource` (TIER_A self-declared, TIER_B guardian-managed, TIER_C/TIER_D verified).                                                         | 8.0.0 |
-| **`androidUserStatus`**             | <code><a href="#androiduserstatus">AndroidUserStatus</a></code>                           | Android-only. Legacy mapping from Play Age Signals 0.0.2 `userStatus()`. Play Age Signals 0.0.4+ removed this field. The plugin derives approximate values from `ageRangeSource` and `significantChangeStatus` for backward compatibility. Prefer those fields. | 8.0.0 |
-| **`ageRangeSource`**                | <code><a href="#androidagerangesource">AndroidAgeRangeSource</a></code>                   | Android-only. How Google classified the shared age range (Play Age Signals 0.0.4+).                                                                                                                                                                             | 8.3.0 |
-| **`significantChangeStatus`**       | <code><a href="#androidsignificantchangestatus">AndroidSignificantChangeStatus</a></code> | Android-only. Approval status for significant account changes in applicable jurisdictions.                                                                                                                                                                      | 8.3.0 |
-| **`significantChangeApprovalDate`** | <code>string</code>                                                                       | Android-only. Effective date of the most recently approved significant change.                                                                                                                                                                                  | 8.3.0 |
-| **`mostRecentApprovalDate`**        | <code>string</code>                                                                       | Android-only. Alias for `significantChangeApprovalDate` (Play 0.0.2 field name).                                                                                                                                                                                | 8.0.0 |
-| **`androidAgeSignalsAccessStatus`** | <code><a href="#androidagesignalsaccessstatus">AndroidAgeSignalsAccessStatus</a></code>   | Android-only. Result of `requestAgeSignalsAccess()` when `androidAgeSignalsAccess` is not `never`.                                                                                                                                                              | 8.3.0 |
-| **`installId`**                     | <code>string</code>                                                                       | Android-only. Install identifier for supervised installs in Google Play.                                                                                                                                                                                        | 8.0.0 |
+| Prop                                | Type                                                                                      | Description                                                                                                                                                                                             | Since |
+| ----------------------------------- | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----- |
+| **`status`**                        | <code><a href="#agerangestatus">AgeRangeStatus</a></code>                                 | The outcome status of the age range request.                                                                                                                                                            | 8.0.0 |
+| **`ageLower`**                      | <code>number</code>                                                                       | Inclusive lower bound of the user's age range. Present when age data is available.                                                                                                                      | 8.0.0 |
+| **`ageUpper`**                      | <code>number</code>                                                                       | Inclusive upper bound of the user's age range. May be absent if the user is in the highest age bracket (e.g. 18+).                                                                                      | 8.0.0 |
+| **`declarationSource`**             | <code><a href="#declarationsource">DeclarationSource</a></code>                           | How the age was declared/determined. On iOS: 'SELF_DECLARED' or 'GUARDIAN_DECLARED'. On Android: derived from `ageRangeSource` (TIER_A self-declared, TIER_B guardian-managed, TIER_C/TIER_D verified). | 8.0.0 |
+| **`ageRangeSource`**                | <code><a href="#androidagerangesource">AndroidAgeRangeSource</a></code>                   | Android-only. How Google classified the shared age range (Play Age Signals 0.0.4+).                                                                                                                     | 8.3.0 |
+| **`significantChangeStatus`**       | <code><a href="#androidsignificantchangestatus">AndroidSignificantChangeStatus</a></code> | Android-only. Approval status for significant account changes in applicable jurisdictions.                                                                                                              | 8.3.0 |
+| **`significantChangeApprovalDate`** | <code>string</code>                                                                       | Android-only. Effective date of the most recently approved significant change.                                                                                                                          | 8.3.0 |
+| **`androidAgeSignalsAccessStatus`** | <code><a href="#androidagesignalsaccessstatus">AndroidAgeSignalsAccessStatus</a></code>   | Android-only. Result of `requestAgeSignalsAccess()` when `androidAgeSignalsAccess` is not `never`.                                                                                                      | 8.3.0 |
+| **`installId`**                     | <code>string</code>                                                                       | Android-only. Install identifier for supervised installs in Google Play.                                                                                                                                | 8.0.0 |
 
 
 #### RequestAgeRangeOptions
@@ -278,13 +292,6 @@ Top-level status of the age range request.
 How the age range was declared or determined.
 
 <code>'SELF_DECLARED' | 'GUARDIAN_DECLARED' | 'VERIFIED' | 'UNKNOWN'</code>
-
-
-#### AndroidUserStatus
-
-Android-specific Google Play user status values.
-
-<code>'VERIFIED' | 'SUPERVISED' | 'SUPERVISED_APPROVAL_PENDING' | 'SUPERVISED_APPROVAL_DENIED' | 'UNKNOWN' | 'EMPTY'</code>
 
 
 #### AndroidAgeRangeSource
@@ -348,14 +355,12 @@ const result2 = await AgeRange.requestAgeRange({ ageGates: [13, 18] });
 
 ### Android (Google Play Age Signals 0.0.4+)
 
-| `ageRangeSource` | `significantChangeStatus` | → `status`         | → `declarationSource` | → deprecated `androidUserStatus`   |
-| ---------------- | ------------------------- | ------------------ | --------------------- | ---------------------------------- |
-| TIER_D / TIER_C  | (any)                     | SHARING            | VERIFIED              | VERIFIED                           |
-| TIER_B           | PENDING                   | SHARING            | GUARDIAN_DECLARED     | SUPERVISED_APPROVAL_PENDING        |
-| TIER_B           | DECLINED                  | SHARING            | GUARDIAN_DECLARED     | SUPERVISED_APPROVAL_DENIED         |
-| TIER_B           | other / null              | SHARING            | GUARDIAN_DECLARED     | SUPERVISED                         |
-| TIER_A           | (any)                     | SHARING            | SELF_DECLARED         | UNKNOWN (self-declared, not verified) |
-| null / UNSPECIFIED | -                       | DECLINED_SHARING   | -                     | UNKNOWN                            |
+| `ageRangeSource` | `significantChangeStatus` | → `status`         | → `declarationSource` |
+| ---------------- | ------------------------- | ------------------ | --------------------- |
+| TIER_D / TIER_C  | (any)                     | SHARING            | VERIFIED              |
+| TIER_B           | (any)                     | SHARING            | GUARDIAN_DECLARED     |
+| TIER_A           | (any)                     | SHARING            | SELF_DECLARED         |
+| null / UNSPECIFIED | -                       | DECLINED_SHARING   | -                     |
 
 When `androidAgeSignalsAccess` is not `never`, `requestAgeSignalsAccess()` may return `NOT_SHARED` (`DECLINED_SHARING`) or `VERIFICATION_REQUIRED` (`NOT_AVAILABLE` plus `androidAgeSignalsAccessStatus`).
 
