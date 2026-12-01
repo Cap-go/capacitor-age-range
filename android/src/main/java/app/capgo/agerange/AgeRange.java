@@ -115,33 +115,49 @@ public class AgeRange {
         if (!(exception instanceof com.google.android.gms.common.api.ApiException)) {
             return exception;
         }
+        Exception mapped = mapStatusCode(((com.google.android.gms.common.api.ApiException) exception).getStatusCode());
+        return mapped != null ? mapped : exception;
+    }
 
-        com.google.android.gms.common.api.ApiException apiException = (com.google.android.gms.common.api.ApiException) exception;
-        int statusCode = apiException.getStatusCode();
-
+    /**
+     * Play Age Signals 0.0.6 throws {@code AgeSignalsException} (an {@code ApiException}) whose status code is an
+     * {@code AgeSignalsErrorCode} value (-1 to -100). The 25000+ values are kept for older SDK builds.
+     */
+    @Nullable
+    static Exception mapStatusCode(int statusCode) {
         switch (statusCode) {
+            case -1:
             case 25000:
                 return CustomExceptions.API_NOT_AVAILABLE;
+            case -2:
             case 25001:
                 return CustomExceptions.PLAY_STORE_NOT_FOUND;
+            case -3:
             case 25002:
                 return CustomExceptions.NETWORK_ERROR;
+            case -4:
             case 25003:
                 return CustomExceptions.PLAY_SERVICES_NOT_FOUND;
+            case -5:
             case 25004:
                 return CustomExceptions.CANNOT_BIND_TO_SERVICE;
+            case -6:
             case 25005:
                 return CustomExceptions.PLAY_STORE_VERSION_OUTDATED;
+            case -7:
             case 25006:
                 return CustomExceptions.PLAY_SERVICES_VERSION_OUTDATED;
+            case -8:
             case 25007:
                 return CustomExceptions.CLIENT_TRANSIENT_ERROR;
+            case -9:
             case 25008:
                 return CustomExceptions.APP_NOT_OWNED;
+            case -100:
             case 25009:
                 return CustomExceptions.INTERNAL_ERROR;
             default:
-                return exception;
+                return null;
         }
     }
 }
