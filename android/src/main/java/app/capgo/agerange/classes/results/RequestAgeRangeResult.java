@@ -2,7 +2,6 @@ package app.capgo.agerange.classes.results;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
-import app.capgo.agerange.enums.UserStatus;
 import app.capgo.agerange.interfaces.Result;
 import com.getcapacitor.JSObject;
 import com.google.android.play.agesignals.AgeSignalsResult;
@@ -25,9 +24,6 @@ public class RequestAgeRangeResult implements Result {
     private final String declarationSource;
 
     @Nullable
-    private final UserStatus androidUserStatus;
-
-    @Nullable
     private final String ageRangeSource;
 
     @Nullable
@@ -47,7 +43,6 @@ public class RequestAgeRangeResult implements Result {
         @Nullable Integer ageLower,
         @Nullable Integer ageUpper,
         @Nullable String declarationSource,
-        @Nullable UserStatus androidUserStatus,
         @Nullable String ageRangeSource,
         @Nullable String significantChangeStatus,
         @Nullable String significantChangeApprovalDate,
@@ -58,7 +53,6 @@ public class RequestAgeRangeResult implements Result {
         this.ageLower = ageLower;
         this.ageUpper = ageUpper;
         this.declarationSource = declarationSource;
-        this.androidUserStatus = androidUserStatus;
         this.ageRangeSource = ageRangeSource;
         this.significantChangeStatus = significantChangeStatus;
         this.significantChangeApprovalDate = significantChangeApprovalDate;
@@ -77,12 +71,6 @@ public class RequestAgeRangeResult implements Result {
         Integer ageUpperValue = ageSignalsResult.ageUpper();
         String approvalDate =
             ageSignalsResult.significantChangeApprovalDate() != null ? ageSignalsResult.significantChangeApprovalDate().toString() : null;
-        UserStatus legacyUserStatus = mapLegacyAndroidUserStatus(
-            ageRangeSourceValue,
-            significantChangeStatusValue,
-            ageLowerValue,
-            ageUpperValue
-        );
         boolean sharing = hasSharedAgeRange(ageLowerValue, ageUpperValue, ageRangeSourceValue);
 
         if (sharing) {
@@ -97,7 +85,6 @@ public class RequestAgeRangeResult implements Result {
             this.declarationSource = null;
         }
 
-        this.androidUserStatus = legacyUserStatus;
         this.ageRangeSource = mapAgeRangeSource(ageRangeSourceValue);
         this.significantChangeStatus = mapSignificantChangeStatus(significantChangeStatusValue);
         this.significantChangeApprovalDate = approvalDate;
@@ -123,7 +110,7 @@ public class RequestAgeRangeResult implements Result {
                 break;
         }
 
-        return new RequestAgeRangeResult(unifiedStatus, null, null, null, UserStatus.UNKNOWN, null, null, null, null, accessStatusLabel);
+        return new RequestAgeRangeResult(unifiedStatus, null, null, null, null, null, null, null, accessStatusLabel);
     }
 
     @Override
@@ -141,9 +128,6 @@ public class RequestAgeRangeResult implements Result {
         if (declarationSource != null) {
             result.put("declarationSource", declarationSource);
         }
-        if (androidUserStatus != null) {
-            result.put("androidUserStatus", androidUserStatus.name());
-        }
         if (ageRangeSource != null) {
             result.put("ageRangeSource", ageRangeSource);
         }
@@ -152,7 +136,6 @@ public class RequestAgeRangeResult implements Result {
         }
         if (significantChangeApprovalDate != null) {
             result.put("significantChangeApprovalDate", significantChangeApprovalDate);
-            result.put("mostRecentApprovalDate", significantChangeApprovalDate);
         }
         if (installId != null) {
             result.put("installId", installId);
@@ -236,46 +219,6 @@ public class RequestAgeRangeResult implements Result {
         }
     }
 
-    /**
-     * Maps Play Age Signals 0.0.4+ fields to the legacy {@code androidUserStatus} values removed from the SDK.
-     *
-     * @deprecated Consumers should migrate to {@code ageRangeSource} and {@code significantChangeStatus}.
-     */
-    @Nullable
-    static UserStatus mapLegacyAndroidUserStatus(
-        @Nullable Integer ageRangeSource,
-        @Nullable Integer significantChangeStatus,
-        @Nullable Integer ageLower,
-        @Nullable Integer ageUpper
-    ) {
-        if (!hasSharedAgeRange(ageLower, ageUpper, ageRangeSource)) {
-            return UserStatus.UNKNOWN;
-        }
-        if (ageRangeSource == null || ageRangeSource == AgeRangeSource.UNSPECIFIED) {
-            return UserStatus.UNKNOWN;
-        }
-        switch (ageRangeSource) {
-            case AgeRangeSource.TIER_D:
-            case AgeRangeSource.TIER_C:
-                return UserStatus.VERIFIED;
-            case AgeRangeSource.TIER_B:
-                if (significantChangeStatus != null) {
-                    switch (significantChangeStatus) {
-                        case SignificantChangeStatus.PENDING:
-                            return UserStatus.SUPERVISED_APPROVAL_PENDING;
-                        case SignificantChangeStatus.DECLINED:
-                            return UserStatus.SUPERVISED_APPROVAL_DENIED;
-                        default:
-                            break;
-                    }
-                }
-                return UserStatus.SUPERVISED;
-            case AgeRangeSource.TIER_A:
-            default:
-                return UserStatus.UNKNOWN;
-        }
-    }
-
     static boolean hasSharedAgeRange(@Nullable Integer ageLower, @Nullable Integer ageUpper, @Nullable Integer ageRangeSource) {
         if (ageRangeSource == null || ageRangeSource == AgeRangeSource.UNSPECIFIED) {
             return false;
@@ -314,11 +257,6 @@ public class RequestAgeRangeResult implements Result {
     @Nullable
     String declarationSourceForTests() {
         return declarationSource;
-    }
-
-    @Nullable
-    UserStatus androidUserStatusForTests() {
-        return androidUserStatus;
     }
 
     @Nullable

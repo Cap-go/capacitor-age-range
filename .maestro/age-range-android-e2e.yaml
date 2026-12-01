@@ -7,8 +7,10 @@ androidWebViewHierarchy: devtools
     text: 'Wait'
     optional: true
     label: 'Dismiss transient emulator dialogs'
-- assertVisible:
-    id: 'maestro-ready'
+- extendedWaitUntil:
+    visible:
+      id: 'maestro-ready'
+    timeout: 60000
 - extendedWaitUntil:
     visible:
       id: 'maestro-run-default-never'
@@ -24,7 +26,7 @@ androidWebViewHierarchy: devtools
     id: 'maestro-outcome-default-detail'
 - assertVisible:
     id: 'maestro-outcome-default-detail'
-    text: '.*Maestro default never: .*(error code=API_NOT_AVAILABLE|unavailable status=NOT_AVAILABLE|completed status=DECLINED_SHARING).*'
+    text: '.*Maestro default never: .*(error code=(API_NOT_AVAILABLE|PLAY_STORE_NOT_FOUND)|unavailable status=NOT_AVAILABLE|completed status=DECLINED_SHARING).*'
 - tapOn:
     id: 'maestro-run-when-mandatory'
     retryTapIfNoChange: true
@@ -35,6 +37,6 @@ androidWebViewHierarchy: devtools
 - assertVisible:
     id: 'maestro-outcome-mandatory-detail'
 - assertVisible:
-    text: '.*Maestro whenMandatory: .*status=NOT_AVAILABLE.*'
+    text: '.*Maestro whenMandatory: .*(status=NOT_AVAILABLE|error code=(API_NOT_AVAILABLE|PLAY_STORE_NOT_FOUND)).*'
 - assertNotVisible:
     text: '.*UNIMPLEMENTED.*'

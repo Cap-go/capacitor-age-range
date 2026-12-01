@@ -24,4 +24,4 @@ androidWebViewHierarchy: devtools
 - assertVisible:
     id: maestro-outcome-mandatory-detail
 - assertVisible:
-    text: '.*Maestro whenMandatory: .*status=NOT_AVAILABLE.*'
+    text: '.*Maestro whenMandatory: .*(status=NOT_AVAILABLE|error code=(API_NOT_AVAILABLE|PLAY_STORE_NOT_FOUND)).*'

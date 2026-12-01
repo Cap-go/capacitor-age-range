@@ -1,4 +1,7 @@
-import { CapacitorUpdater } from '@capgo/capacitor-updater';
+// @capgo/capacitor-updater has no Capacitor 9 release yet. No-op stand-in for the example app until it does.
+const CapacitorUpdater = {
+  notifyAppReady: async (): Promise<void> => undefined,
+};
 import { Capacitor } from '@capacitor/core';
 import { AgeRange } from '@capgo/capacitor-age-range';
 import type { AgeRangeResult } from '@capgo/capacitor-age-range';
@@ -102,14 +105,9 @@ const renderResultCard = (result: AgeRangeResult) => {
       `<p><span class="result-label">Significant change</span><strong>${result.significantChangeStatus}</strong></p>`,
     );
   }
-  if (result.androidUserStatus) {
+  if (result.significantChangeApprovalDate) {
     rows.push(
-      `<p><span class="result-label">Android user status</span><strong>${result.androidUserStatus}</strong></p>`,
-    );
-  }
-  if (result.significantChangeApprovalDate ?? result.mostRecentApprovalDate) {
-    rows.push(
-      `<p><span class="result-label">Last approval</span><strong>${result.significantChangeApprovalDate ?? result.mostRecentApprovalDate}</strong></p>`,
+      `<p><span class="result-label">Last approval</span><strong>${result.significantChangeApprovalDate}</strong></p>`,
     );
   }
   if (result.androidAgeSignalsAccessStatus) {
