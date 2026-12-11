@@ -1,0 +1,18 @@
+{
+  "selfRepo": "Cap-go/capacitor-age-range",
+  "selfPlugin": "@capgo/capacitor-age-range",
+  "peers": [
+    {
+      "peerRepo": "Cap-go/capacitor-android-age-signals",
+      "peerBranch": "main",
+      "peerPlugin": "@capgo/capacitor-android-age-signals",
+      "role": "parent",
+      "sharedScope": [
+        "Android Google Play Age Signals API integration"
+      ],
+      "outOfScope": [],
+      "lastReviewedPeerSha": "4425aeda315828971c2f17c050cceaa069b11b12",
+      "recordedAt": "2026-12-11T12:00:00.000Z"
+    }
+  ]
+}
