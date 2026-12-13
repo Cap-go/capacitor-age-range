@@ -199,7 +199,6 @@ Not supported. The web implementation throws `'AgeRange does not have web implem
 If you only need one isolated capability from this plugin without the full feature set:
 
 - [`@capgo/capacitor-android-age-signals`](https://github.com/Cap-go/capacitor-android-age-signals) ([docs](https://capgo.app/docs/plugins/age-signals/)) — Focused alternative if you only need Google Play Age Signals API on Android (supervised accounts, verified users, guardian approvals). Android-only plugin exposing direct 1:1 Google Play Age Signals (`checkAgeSignals`) with zero iOS DeclaredAgeRange dependency.
-
 <!-- capgo-related-plugins:end -->
 
 ## API
