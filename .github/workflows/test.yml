@@ -176,7 +176,8 @@ jobs:
           java-version: '21'
       - name: Install Maestro CLI
         run: |
-          export MAESTRO_VERSION=1.39.0
+          # The flows need androidWebViewHierarchy: devtools, which Maestro ignores before 1.40.0.
+          export MAESTRO_VERSION=2.14.0
           curl -fsSL "https://get.maestro.mobile.dev" | bash
           echo "$HOME/.maestro/bin" >> "$GITHUB_PATH"
       - name: Build example app for Android
