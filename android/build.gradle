@@ -42,6 +42,10 @@ android {
         sourceCompatibility JavaVersion.VERSION_21
         targetCompatibility JavaVersion.VERSION_21
     }
+    // Compile the feature tests against the real Play types only when the SDK provides them.
+    if (!(androidPlayAgeSignalsVersion in ['0.0.4', '0.0.5'])) {
+        sourceSets.test.java.srcDir 'src/testPlayFeatures/java'
+    }
     testOptions {
         unitTests.returnDefaultValues = true
     }
