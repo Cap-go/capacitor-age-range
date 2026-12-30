@@ -3,7 +3,7 @@ import Capacitor
 
 @objc(AgeRangePlugin)
 public class AgeRangePlugin: CAPPlugin, CAPBridgedPlugin {
-    private let pluginVersion: String = "9.0.2"
+    private let pluginVersion: String = "9.0.3"
     public let identifier = "AgeRangePlugin"
     public let jsName = "AgeRange"
     public let pluginMethods: [CAPPluginMethod] = [
